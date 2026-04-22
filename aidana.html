@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Қарлығаш | Ethno-Modern</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #F5E6D3;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        header {
+            background-color: #fff8f0;
+            padding: 10px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .top-nav {
+            display: flex;
+            justify-content: flex-end;
+            gap: 30px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 15px;
+        }
+        .lang-switch span {
+            cursor: pointer;
+            padding: 5px 10px;
+            margin: 0 3px;
+            font-size: 14px;
+            color: #8b735b;
+            transition: all 0.3s;
+        }
+        .lang-switch span:hover {
+            color: #5a3e2b;
+        }
+        .lang-switch span.active {
+            font-weight: bold;
+            color: #5a3e2b;
+            border-bottom: 2px solid #5a3e2b;
+        }
+        .main-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #8b5e3c;
+            cursor: pointer;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+        .nav-links li a {
+            text-decoration: none;
+            color: #5a3e2b;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 180px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            top: 100%;
+            left: 0;
+            z-index: 1;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        .dropdown-content a {
+            display: block;
+            padding: 12px 16px;
+            color: #5a3e2b;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .dropdown-content a:hover {
+            background: #f5ede5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('44.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .hero-content h1 {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 74px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .hero-content p {
+            font-size: 24px;
+            color: white;
+            margin-bottom: 30px;
+        }
+        .btn-shop {
+            background-color: #8b5e3c;
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-shop:hover {
+            background-color: #6b4226;
+        }
+        .section-title {
+            text-align: center;
+            font-family: 'Bodoni Moda', serif;
+            font-size: 36px;
+            color: #5a3e2b;
+            margin-bottom: 40px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .product-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+        }
+        .product-info {
+            padding: 16px;
+        }
+        .product-price {
+            color: #8b5e3c;
+            font-weight: bold;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .icon-btn {
+            background: #f5ede5;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .icon-btn:hover {
+            background: #e8d9ce;
+        }
+        .about-section {
+            background-color: #fff8f0;
+            border-radius: 30px;
+            margin: 40px auto;
+            padding: 60px 40px;
+            max-width: 900px;
+            text-align: center;
+        }
+        .about-text h2 {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 42px;
+            color: #5a3e2b;
+            margin-bottom: 25px;
+        }
+        .about-text p {
+            font-size: 18px;
+            color: #7a5a44;
+            line-height: 1.8;
+        }
+        .search-container {
+            margin-bottom: 40px;
+        }
+        .search-container input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 30px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+            outline: none;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        .cart-item img {
+            width: 80px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .order-section {
+            background: #f0f9f4;
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 1px solid #d4edda;
+        }
+        .order-section h4 {
+            color: #155724;
+            margin-bottom: 15px;
+        }
+        .order-section input, .order-section select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .payment-area {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 10px;
+            text-align: center;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: white;
+            max-width: 900px;
+            width: 90%;
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        .review-item {
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+        }
+        .star-rating {
+            color: #ffc107;
+            margin: 5px 0;
+        }
+        .auth-container {
+            max-width: 500px;
+            margin: 60px auto;
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .auth-container input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+        }
+        .footer {
+            background: #fff8f0;
+            padding: 40px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        .size-btn {
+            transition: all 0.3s;
+        }
+        .size-btn:hover {
+            background: #f0e8df;
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 40px; }
+            .hero-content p { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="top-nav">
+        <div class="lang-switch">
+            <span onclick="setLang('kz')" id="btn-kk" class="active">KZ</span>
+            <span onclick="setLang('ru')" id="btn-ru">RU</span>
+            <span onclick="setLang('en')" id="btn-en">EN</span>
+        </div>
+        <div class="user-menu" id="auth-status">
+            <button onclick="showPage('auth-page')" style="background:none; border:none; cursor:pointer; color:#8b735b;">
+                <i class="fas fa-user"></i> <span id="auth-text">Кіру / Тіркелу</span>
+            </button>
+        </div>
+    </div>
+    <nav class="main-nav">
+        <div class="logo" onclick="showPage('home-page')">Қарлығаш</div>
+        <ul class="nav-links">
+            <li><a onclick="showPage('home-page')" id="nav-home">Басты бет</a></li>
+            <li class="dropdown">
+                <a onclick="showPage('catalog-page')" id="nav-catalog">Каталог <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <a onclick="filterByCategory('Көйлектер')" id="cat-dresses">Көйлектер</a>
+                    <a onclick="filterByCategory('Аксессуарлар')" id="cat-accessories">Аксессуарлар</a>
+                    <a onclick="filterByCategory('Корсеттер')" id="cat-corsets">Корсеттер</a>
+                    <a onclick="filterByCategory('Жилеттер')" id="cat-vests">Жилеттер</a>
+                </div>
+            </li>
+            <li><a onclick="showPage('contact-page')" id="nav-contact">Байланыс</a></li>
+        </ul>
+        <div class="nav-icons" style="display: flex; gap: 20px;">
+            <div onclick="showPage('fav-page')" style="cursor:pointer;">
+                <i class="fas fa-heart"></i> <span id="fav-count">0</span>
+            </div>
+            <div onclick="showPage('cart-page')" style="cursor:pointer;">
+                <i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section id="home-page" class="page active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1 id="hero-title">Жаңа Топтама</h1>
+                <p id="hero-sub">Этно-модерн стиліндегі заманауи сән</p>
+                <button class="btn-shop" onclick="showPage('catalog-page')" id="hero-btn">Коллекцияны көру</button>
+            </div>
+        </div>
+        <div class="container about-section">
+            <div class="about-text">
+                <h2 id="about-title">Біз туралы</h2>
+                <p id="about-text"><b>"Қарлығаш"</b> — бұл қазақтың бай мәдениеті мен заманауи сән үлгілерін ұштастыратын бірегей бренд. Әрбір бұйым қолмен жасалған кестелермен және жоғары сапалы табиғи маталармен ерекшеленеді.</p>
+            </div>
+        </div>
+        <div class="container">
+        
+            <div class="product-grid" id="featured-products"></div>
+        </div>
+    </section>
+
+    <section id="catalog-page" class="page">
+        <div class="container">
+            <h2 class="section-title" id="catalog-title">Каталог</h2>
+            <div class="search-container">
+                <input type="text" id="search-input" onkeyup="searchProduct()" placeholder="Тауар іздеу...">
+            </div>
+            <div class="product-grid" id="catalog-grid"></div>
+        </div>
+    </section>
+
+    <section id="fav-page" class="page">
+        <div class="container">
+            <h2 class="section-title" id="fav-title">Таңдаулылар</h2>
+            <div id="favorites-grid" class="product-grid"></div>
+        </div>
+    </section>
+
+    <section id="cart-page" class="page">
+        <div class="container">
+            <h2 class="section-title" id="cart-title">Себет</h2>
+            <div id="cart-items"></div>
+            <div id="order-section" class="order-section" style="display:none;">
+                <h4 id="free-delivery"><i class="fas fa-truck"></i> Жеткізу ТЕГІН!</h4>
+                <input type="text" id="order-address" placeholder="Мекен-жайыңыз">
+                <input type="tel" id="order-phone" placeholder="Телефон нөміріңіз">
+                <select id="payment-method" onchange="togglePaymentFields()">
+                    <option value="kaspi" id="pay-kaspi">Kaspi QR / Kaspi Pay</option>
+                    <option value="card" id="pay-card">Банк картасымен төлеу</option>
+                </select>
+                <div id="kaspi-area" class="payment-area">
+                    <p id="kaspi-text">Kaspi арқылы төлеу үшін QR кодты сканерлеңіз</p>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=KASPI_PAY_77074597172" width="150">
+                </div>
+                <div id="card-area" class="payment-area" style="display:none;">
+                    <input type="text" id="card-number" placeholder="Карта нөмірі">
+                    <div style="display:flex; gap:10px;">
+                        <input type="text" id="card-date" placeholder="ММ/ЖЖ" style="width:50%;">
+                        <input type="text" id="card-cvv" placeholder="CVV" style="width:50%;">
+                    </div>
+                </div>
+                <button class="btn-shop" style="width:100%; margin-top:15px;" onclick="processOrder()" id="confirm-order">Тапсырысты растау</button>
+            </div>
+            <div style="text-align:right; margin-top:20px;">
+                <h3 id="cart-total-price">0 ₸</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact-page" class="page">
+        <div class="container" style="text-align:center;">
+            <h1 class="section-title" id="contact-title">БАЙЛАНЫС</h1>
+            <div style="background:#fff; padding:40px; border-radius:20px; max-width:500px; margin:0 auto;">
+                <a href="https://wa.me/77074597172" target="_blank" style="display:inline-block; background:#25D366; color:white; padding:15px 30px; border-radius:50px; text-decoration:none;" id="contact-whatsapp">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+                <p style="margin-top:20px;"><i class="fab fa-instagram"></i> @karlygash_ethno</p>
+                <p><i class="fas fa-map-marker-alt"></i> <span id="contact-address">Астана қаласы</span></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="auth-page" class="page">
+        <div class="auth-container">
+            <button onclick="showPage('home-page')" style="position:absolute; right:15px; top:10px; background:none; border:none; font-size:24px; cursor:pointer;">&times;</button>
+            <div id="login-box">
+                <h2 id="login-title">Кіру</h2>
+                <input type="email" id="login-email" placeholder="Email">
+                <input type="password" id="login-pass" placeholder="Құпия сөз">
+                <button class="btn-shop" style="width:100%;" onclick="handleLogin()" id="login-btn">Кіру</button>
+                <p style="margin-top:15px;"><span id="no-account">Аккаунт жоқ па?</span> <a href="#" onclick="toggleAuth(true)" id="register-link">Тіркелу</a></p>
+            </div>
+            <div id="reg-box" style="display:none;">
+                <h2 id="reg-title">Тіркелу</h2>
+                <input type="text" id="reg-name" placeholder="Атыңыз">
+                <input type="email" id="reg-email" placeholder="Email">
+                <input type="password" id="reg-pass" placeholder="Құпия сөз">
+                <button class="btn-shop" style="width:100%;" onclick="handleRegister()" id="reg-btn">Тіркелу</button>
+                <p style="margin-top:15px;"><span id="have-account">Аккаунтыңыз бар ма?</span> <a href="#" onclick="toggleAuth(false)" id="login-link">Кіру</a></p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="product-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div id="modal-content-inner"></div>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>&copy; 2024 Қарлығаш Ethno Style</p>
+</footer>
+
+<script>
+// ========== ТІЛДЕР ==========
+const translations = {
+    kz: {
+        navHome: "Басты бет",
+        navCatalog: "Каталог",
+        navContact: "Байланыс",
+        navAuth: "Кіру / Тіркелу",
+        heroTitle: "Жаңа Топтама",
+        heroSub: "Этно-модерн стиліндегі заманауи сән",
+        heroBtn: "Коллекцияны көру",
+        aboutTitle: "Біз туралы",
+        aboutText: '"Қарлығаш" — бұл қазақтың бай мәдениеті мен заманауи сән үлгілерін ұштастыратын бірегей бренд. Әрбір бұйым қолмен жасалған кестелермен және жоғары сапалы табиғи маталармен ерекшеленеді.',
+        featuredTitle: "Ерекше тауарлар",
+        catalogTitle: "Каталог",
+        favTitle: "Таңдаулылар",
+        cartTitle: "Себет",
+        contactTitle: "БАЙЛАНЫС",
+        searchPlaceholder: "Тауар іздеу...",
+        cartEmpty: "Себет бос",
+        freeDelivery: "Жеткізу ТЕГІН!",
+        addressPlaceholder: "Мекен-жайыңыз",
+        phonePlaceholder: "Телефон нөміріңіз",
+        kaspiPay: "Kaspi QR / Kaspi Pay",
+        cardPay: "Банк картасымен төлеу",
+        kaspiText: "Kaspi арқылы төлеу үшін QR кодты сканерлеңіз",
+        confirmOrder: "Тапсырысты растау",
+        login: "Кіру",
+        register: "Тіркелу",
+        noAccount: "Аккаунт жоқ па?",
+        haveAccount: "Аккаунтыңыз бар ма?",
+        emailPlaceholder: "Email",
+        passwordPlaceholder: "Құпия сөз",
+        namePlaceholder: "Атыңыз",
+        categoryDresses: "Көйлектер",
+        categoryAccessories: "Аксессуарлар",
+        categoryCorsets: "Корсеттер",
+        categoryVests: "Жилеттер",
+        contactWhatsapp: "WhatsApp-пен байланысу",
+        contactAddress: "Астана қаласы",
+        sizeLabel: "Өлшем",
+        addToCart: "Себетке салу",
+        reviews: "Пікірлер",
+        writeReview: "Пікір қалдыру",
+        reviewPlaceholder: "Пікіріңіз...",
+        submitReview: "Жіберу"
+    },
+    ru: {
+        navHome: "Главная",
+        navCatalog: "Каталог",
+        navContact: "Контакты",
+        navAuth: "Войти / Регистрация",
+        heroTitle: "Новая Коллекция",
+        heroSub: "Современная мода в стиле этно-модерн",
+        heroBtn: "Смотреть коллекцию",
+        aboutTitle: "О нас",
+        aboutText: '"Қарлығаш" — уникальный бренд, сочетающий богатую казахскую культуру с современными модными тенденциями. Каждое изделие отличается ручной вышивкой и высококачественными натуральными тканями.',
+        featuredTitle: "Особенные товары",
+        catalogTitle: "Каталог",
+        favTitle: "Избранное",
+        cartTitle: "Корзина",
+        contactTitle: "КОНТАКТЫ",
+        searchPlaceholder: "Поиск товаров...",
+        cartEmpty: "Корзина пуста",
+        freeDelivery: "Доставка БЕСПЛАТНО!",
+        addressPlaceholder: "Ваш адрес",
+        phonePlaceholder: "Номер телефона",
+        kaspiPay: "Kaspi QR / Kaspi Pay",
+        cardPay: "Оплата банковской картой",
+        kaspiText: "Для оплаты через Kaspi отсканируйте QR код",
+        confirmOrder: "Подтвердить заказ",
+        login: "Вход",
+        register: "Регистрация",
+        noAccount: "Нет аккаунта?",
+        haveAccount: "Есть аккаунт?",
+        emailPlaceholder: "Email",
+        passwordPlaceholder: "Пароль",
+        namePlaceholder: "Ваше имя",
+        categoryDresses: "Платья",
+        categoryAccessories: "Аксессуары",
+        categoryCorsets: "Корсеты",
+        categoryVests: "Жилеты",
+        contactWhatsapp: "Связаться через WhatsApp",
+        contactAddress: "город Астана",
+        sizeLabel: "Размер",
+        addToCart: "В корзину",
+        reviews: "Отзывы",
+        writeReview: "Оставить отзыв",
+        reviewPlaceholder: "Ваш отзыв...",
+        submitReview: "Отправить"
+    },
+    en: {
+        navHome: "Home",
+        navCatalog: "Catalog",
+        navContact: "Contact",
+        navAuth: "Login / Register",
+        heroTitle: "New Collection",
+        heroSub: "Modern fashion in ethno-modern style",
+        heroBtn: "View Collection",
+        aboutTitle: "About Us",
+        aboutText: '"Karlygash" is a unique brand that combines rich Kazakh culture with modern fashion trends. Each product features handcrafted embroidery and high-quality natural fabrics.',
+        featuredTitle: "Featured Products",
+        catalogTitle: "Catalog",
+        favTitle: "Favorites",
+        cartTitle: "Cart",
+        contactTitle: "CONTACT",
+        searchPlaceholder: "Search products...",
+        cartEmpty: "Cart is empty",
+        freeDelivery: "Free Delivery!",
+        addressPlaceholder: "Your address",
+        phonePlaceholder: "Phone number",
+        kaspiPay: "Kaspi QR / Kaspi Pay",
+        cardPay: "Pay by card",
+        kaspiText: "Scan QR code to pay via Kaspi",
+        confirmOrder: "Confirm Order",
+        login: "Login",
+        register: "Register",
+        noAccount: "No account?",
+        haveAccount: "Have an account?",
+        emailPlaceholder: "Email",
+        passwordPlaceholder: "Password",
+        namePlaceholder: "Your name",
+        categoryDresses: "Dresses",
+        categoryAccessories: "Accessories",
+        categoryCorsets: "Corsets",
+        categoryVests: "Vests",
+        contactWhatsapp: "Contact via WhatsApp",
+        contactAddress: "Astana city",
+        sizeLabel: "Size",
+        addToCart: "Add to Cart",
+        reviews: "Reviews",
+        writeReview: "Write a review",
+        reviewPlaceholder: "Your review...",
+        submitReview: "Submit"
+    }
+};
+
+let currentLang = 'kz';
+
+// ========== ТІЛДІ ӨЗГЕРТУ ==========
+function setLang(lang) {
+    currentLang = lang;
+    
+    // Тіл батырмаларын белсенді ету
+    document.querySelectorAll('.lang-switch span').forEach(span => {
+        span.classList.remove('active');
+    });
+    document.getElementById(`btn-${lang}`).classList.add('active');
+    
+    const t = translations[lang];
+    
+    // Навигация
+    document.getElementById('nav-home').innerText = t.navHome;
+    document.getElementById('nav-catalog').innerHTML = t.navCatalog + ' <i class="fas fa-chevron-down"></i>';
+    document.getElementById('nav-contact').innerText = t.navContact;
+    document.getElementById('auth-text').innerText = t.navAuth;
+    
+    // Hero бөлімі
+    document.getElementById('hero-title').innerText = t.heroTitle;
+    document.getElementById('hero-sub').innerText = t.heroSub;
+    document.getElementById('hero-btn').innerText = t.heroBtn;
+    
+    // Біз туралы
+    document.getElementById('about-title').innerText = t.aboutTitle;
+    document.getElementById('about-text').innerHTML = t.aboutText;
+    
+    // Тақырыптар
+    document.getElementById('featured-title').innerText = t.featuredTitle;
+    document.getElementById('catalog-title').innerText = t.catalogTitle;
+    document.getElementById('fav-title').innerText = t.favTitle;
+    document.getElementById('cart-title').innerText = t.cartTitle;
+    document.getElementById('contact-title').innerText = t.contactTitle;
+    
+    // Іздеу
+    document.getElementById('search-input').placeholder = t.searchPlaceholder;
+    
+    // Категориялар
+    document.getElementById('cat-dresses').innerText = t.categoryDresses;
+    document.getElementById('cat-accessories').innerText = t.categoryAccessories;
+    document.getElementById('cat-corsets').innerText = t.categoryCorsets;
+    document.getElementById('cat-vests').innerText = t.categoryVests;
+    
+    // Себет
+    document.getElementById('free-delivery').innerHTML = '<i class="fas fa-truck"></i> ' + t.freeDelivery;
+    document.getElementById('order-address').placeholder = t.addressPlaceholder;
+    document.getElementById('order-phone').placeholder = t.phonePlaceholder;
+    document.getElementById('pay-kaspi').innerText = t.kaspiPay;
+    document.getElementById('pay-card').innerText = t.cardPay;
+    document.getElementById('kaspi-text').innerText = t.kaspiText;
+    document.getElementById('confirm-order').innerText = t.confirmOrder;
+    
+    // Байланыс
+    document.getElementById('contact-whatsapp').innerHTML = '<i class="fab fa-whatsapp"></i> ' + t.contactWhatsapp;
+    document.getElementById('contact-address').innerText = t.contactAddress;
+    
+    // Аккаунт
+    document.getElementById('login-title').innerText = t.login;
+    document.getElementById('reg-title').innerText = t.register;
+    document.getElementById('login-btn').innerText = t.login;
+    document.getElementById('reg-btn').innerText = t.register;
+    document.getElementById('no-account').innerText = t.noAccount;
+    document.getElementById('have-account').innerText = t.haveAccount;
+    document.getElementById('login-email').placeholder = t.emailPlaceholder;
+    document.getElementById('login-pass').placeholder = t.passwordPlaceholder;
+    document.getElementById('reg-name').placeholder = t.namePlaceholder;
+    document.getElementById('reg-email').placeholder = t.emailPlaceholder;
+    document.getElementById('reg-pass').placeholder = t.passwordPlaceholder;
+}
+const products = [
+    // --- ЖИЛЕТТЕР ---
+    { id: 1, name: 'Жилет "Ару"', price: 45000, cat: 'Жилеттер', img: '1 топтам.png', desc: 'Гардеробыңыздың басты ерекшелігі болатын этно-жакет. Жоғары сапалы матадан қолмен тігілген. Көйлекпен де, шалбармен де мінсіз үйлесетін әмбебап модель.' },
+    { id: 2, name: 'Жилет "Нәзік"', price: 12000, cat: 'Жилеттер', img: '2 топтам.png', desc: 'Минимализмді ұнататындар үшін таптырмас таңдау. Жеңіл матасы денеге жағымды, ал пішімі кез келген фигураға әдемі қонады.' },
+    { id: 3, name: 'Жилет "Сән"', price: 25000, cat: 'Жилеттер', img: '3 топтам.png', desc: 'Классика мен заманауи стильдің тоғысқан жері. Құрамы табиғи әрі төзімді матадан жасалған. Күнделікті образды стильді етеді.' },
+    { id: 10, name: 'Жилет "Гүлнұр"', price: 20000, cat: 'Жилеттер', img: 'z1.png', desc: 'Ерекше түсті, жұмсақ матадан тігілген жилет. Күнделікті гардеробты түрлендіруге арналған.' },
+    { id: 11, name: 'Жилет "Айша"', price: 20000, cat: 'Жилеттер', img: 'z2.png', desc: 'Стильді әрі жылы. Табиғи құрамды матасы ұзақ уақыт бойы алғашқы қалпын жоғалтпайды.' },
+    { id: 12, name: 'Жилет "Зере"', price: 20000, cat: 'Жилеттер', img: 'z3.png', desc: 'Әрбір детальына дейін мұқият тігілген әмбебап жилет.' },
+    { id: 13, name: 'Жилет "Томирис"', price: 20000, cat: 'Жилеттер', img: 'z4.png', desc: 'Еркін пішімді, заманауи этно-стильдегі модель.' },
+    { id: 14, name: 'Жилет "Райхан"', price: 20000, cat: 'Жилеттер', img: 'z5.png', desc: 'Минимализм мен сапаны бағалайтындар үшін.' },
+    { id: 15, name: 'Жилет "Аяла"', price: 20000, cat: 'Жилеттер', img: 'z6.png', desc: 'Нәзік әрі стильді жилет.' },
+    { id: 16, name: 'Жилет "Медина"', price: 20000, cat: 'Жилеттер', img: 'z7.png', desc: 'Дәстүр мен трендтің тамаша үйлесімі.' },
+    { id: 17, name: 'Жилет "Жансая"', price: 20000, cat: 'Жилеттер', img: 'z8.png', desc: 'Ыңғайлылық пен сұлулықты іздегендерге арналған.' },
+    { id: 18, name: 'Жилет "Кәусар"', price: 20000, cat: 'Жилеттер', img: 'z9.png', desc: 'Кез келген киіммен үйлесе кететін базалық жилет.' },
+
+    // --- КОРСЕТТЕР ---
+    { id: 6, name: 'Корсет "Дана"', price: 30000, cat: 'Корсеттер', img: '1q.png', desc: 'Белді айқындап, сымбатыңызды аша түсетін сәнді корсет.' },
+    { id: 7, name: 'Корсет "Ерке"', price: 30000, cat: 'Корсеттер', img: '2q.png', desc: 'Образыңызға нәзіктік пен батылдық сыйлайтын модель.' },
+    { id: 8, name: 'Корсет "Айлин"', price: 30000, cat: 'Корсеттер', img: '3q.png', desc: 'Минималистік дизайндағы премиум корсет.' },
+    { id: 9, name: 'Корсет "Жұлдыз"', price: 30000, cat: 'Корсеттер', img: '4q.png', desc: 'Классикалық пішімдегі заманауи корсет.' },
+    { id: 24, name: 'Корсет "Аружан"', price: 32000, cat: 'Корсеттер', img: '5q.png', desc: 'Нәзік атлас матадан тігілген, белді жіңішкертіп көрсететін модель.' },
+    { id: 25, name: 'Корсет "Інжу"', price: 35000, cat: 'Корсеттер', img: '6q.png', desc: 'Қолмен тігілген моншақтары бар эксклюзивті корсет.' },
+    { id: 41, name: 'Корсет "Кәусар"', price: 32000, cat: 'Корсеттер', img: 'k3.png', desc: 'Талғампаз қыздарға арналған премиум модель.' },
+    { id: 42, name: 'Корсет "Айдана"', price: 32000, cat: 'Корсеттер', img: 'k4.png', desc: 'Бел сызығын барынша айқындап, сымбатыңызды мінсіз етеді.' },
+    { id: 43, name: 'Корсет "Мөлдір"', price: 32000, cat: 'Корсеттер', img: 'k5.png', desc: 'Сапалы матасы пішінін жоғалтпайды.' },
+
+    // --- СӨМКЕЛЕР ---
+    { id: 5, name: 'Сөмке "Шынар"', price: 30000, cat: 'Аксессуарлар', img: '1w.png', desc: 'Стиль мен ыңғайлылықты бағалайтындарға арналған.' },
+    { id: 27, name: 'Сөмке "Көркем"', price: 25000, cat: 'Аксессуарлар', img: '2w.png', desc: 'Ықшам әрі сәнді сөмке.' },
+    { id: 28, name: 'Сөмке "Айқас"', price: 22000, cat: 'Аксессуарлар', img: '3w.png', desc: 'Кросс-боди стиліндегі сөмке.' },
+    { id: 29, name: 'Тақия "Дала"', price: 35000, cat: 'Аксессуарлар', img: '4w.png', desc: 'Этно-нақыштағы былғары сөмке.' },
+    { id: 30, name: 'Тақия "Аяулым"', price: 28000, cat: 'Аксессуарлар', img: '5w.png', desc: 'Классикалық пішімдегі кеңселік сөмке.' },
+    { id: 31, name: 'Тақия "Аққу"', price: 18000, cat: 'Аксессуарлар', img: '6w.png', desc: 'Нәзік түсті, жеңіл сөмке.' },
+    { id: 32, name: 'Сөмке "Тұмар"', price: 32000, cat: 'Аксессуарлар', img: '7w.png', desc: 'Ерекше пішінді дизайнерлік сөмке.' },
+    { id: 33, name: 'Манжет "Бүршік"', price: 15000, cat: 'Аксессуарлар', img: '8w.png', desc: 'Шағын әрі сүйкімді клатч.' },
+    { id: 34, name: 'Манжет "Ханша"', price: 40000, cat: 'Аксессуарлар', img: '9w.png', desc: 'Премиум кластағы былғарыдан жасалған сөмке.' },
+    { id: 35, name: 'Сөмке "Нұр"', price: 20000, cat: 'Аксессуарлар', img: '10w.png', desc: 'Жарқын түсті, позитивті көңіл-күй сыйлайтын сөмке.' },
+
+    // --- КӨЙЛЕКТЕР ---
+    { id: 19, name: 'Көйлек "Асылым"', price: 200000, cat: 'Көйлектер', img: 'x1.png', desc: 'Сән-салтанаттың символы. Премиум матадан қолмен тігілген эксклюзивті көйлек.' },
+    { id: 20, name: 'Көйлек "Меруерт"', price: 200000, cat: 'Көйлектер', img: 'x4.png', desc: 'Нәзіктік пен тектіліктің көрінісі.' },
+    { id: 21, name: 'Көйлек "Аружан"', price: 200000, cat: 'Көйлектер', img: 'x5.png', desc: 'Дизайнерлік жұмыс. Әрбір тігісі қолмен орындалған.' },
+    { id: 22, name: 'Көйлек "Аяжан"', price: 200000, cat: 'Көйлектер', img: 'x6.png', desc: 'Заманауи пішім мен дәстүрлі талғам үйлесімі.' },
+    { id: 23, name: 'Көйлек "Шұғыла"', price: 200000, cat: 'Көйлектер', img: 'x7.png', desc: 'Эксклюзивті топтамадан шыққан салтанатты көйлек.' },
+    
+    { id: 4, name: 'Тақия "Інжу"', price: 8000, cat: 'Аксессуарлар', img: '4 топ.png', desc: 'Қолдан жасалған нәзік аксессуар.' }
+];
+
+
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+let favorites = JSON.parse(localStorage.getItem('favs')) || [];
+let reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+
+function updateCounters() {
+    document.getElementById('cart-count').innerText = cart.length;
+    document.getElementById('fav-count').innerText = favorites.length;
+}
+
+function saveData() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+    localStorage.setItem('favs', JSON.stringify(favorites));
+    localStorage.setItem('reviews', JSON.stringify(reviews));
+    updateCounters();
+}
+
+function renderProducts(containerId, productList) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    if (productList.length === 0) {
+        container.innerHTML = '<div style="text-align:center; padding:40px;">' + (currentLang === 'kz' ? 'Тауарлар жоқ' : currentLang === 'ru' ? 'Товаров нет' : 'No products') + '</div>';
+        return;
+    }
+    container.innerHTML = productList.map(p => `
+        <div class="product-card" onclick="openProduct(${p.id})">
+            <img src="${p.img}" onerror="this.src='https://via.placeholder.com/300x400'">
+            <div class="product-info">
+                <h3>${p.name}</h3>
+                <p class="product-price">${p.price.toLocaleString()} ₸</p>
+                <div class="product-actions">
+                    <button class="icon-btn" onclick="event.stopPropagation(); toggleFavorite(${p.id})">
+                        <i class="fas fa-heart" style="color:${favorites.includes(p.id) ? '#e74c3c' : '#ccc'}"></i>
+                    </button>
+                    <button class="icon-btn" onclick="event.stopPropagation(); addToCartQuick(${p.id})">
+                        <i class="fas fa-shopping-cart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderFavorites() {
+    renderProducts('favorites-grid', products.filter(p => favorites.includes(p.id)));
+}
+
+function renderCart() {
+    const container = document.getElementById('cart-items');
+    const totalSpan = document.getElementById('cart-total-price');
+    const orderSection = document.getElementById('order-section');
+    
+    if (!container) return;
+    if (cart.length === 0) {
+        const emptyText = currentLang === 'kz' ? 'Себет бос' : currentLang === 'ru' ? 'Корзина пуста' : 'Cart is empty';
+        container.innerHTML = '<div style="text-align:center; padding:40px;">' + emptyText + '</div>';
+        if (orderSection) orderSection.style.display = 'none';
+        if (totalSpan) totalSpan.innerText = '0 ₸';
+        return;
+    }
+    if (orderSection) orderSection.style.display = 'block';
+    
+    let total = 0;
+    container.innerHTML = cart.map((item, idx) => {
+        total += item.price;
+        return `
+            <div class="cart-item">
+                <img src="${item.img}">
+                <div style="flex:1;">
+                    <h4>${item.name}</h4>
+                    <p>${currentLang === 'kz' ? 'Өлшем' : currentLang === 'ru' ? 'Размер' : 'Size'}: <b>${item.size || 'M'}</b></p>
+                    <p><b>${item.price.toLocaleString()} ₸</b></p>
+                </div>
+                <button onclick="removeFromCart(${idx})" style="background:none; border:none; color:red; font-size:20px; cursor:pointer;">&times;</button>
+            </div>
+        `;
+    }).join('');
+    totalSpan.innerText = total.toLocaleString() + ' ₸';
+}
+
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    if (pageId === 'cart-page') renderCart();
+    if (pageId === 'fav-page') renderFavorites();
+    window.scrollTo(0, 0);
+}
+
+function filterByCategory(cat) {
+    showPage('catalog-page');
+    renderProducts('catalog-grid', products.filter(p => p.cat === cat));
+}
+
+function searchProduct() {
+    const query = document.getElementById('search-input').value.toLowerCase();
+    renderProducts('catalog-grid', products.filter(p => p.name.toLowerCase().includes(query)));
+}
+
+function toggleFavorite(id) {
+    if (favorites.includes(id)) {
+        favorites = favorites.filter(f => f !== id);
+    } else {
+        favorites.push(id);
+    }
+    saveData();
+    if (document.getElementById('fav-page').classList.contains('active')) renderFavorites();
+    if (document.getElementById('catalog-page').classList.contains('active')) {
+        renderProducts('catalog-grid', products);
+    }
+}
+
+function addToCartQuick(id) {
+    const product = products.find(p => p.id === id);
+    if (!product) return;
+    const size = prompt(currentLang === 'kz' ? 'Өлшемді таңдаңыз (S, M, L, XL):' : currentLang === 'ru' ? 'Выберите размер (S, M, L, XL):' : 'Select size (S, M, L, XL):', 'M');
+    if (!size) return;
+    cart.push({...product, size: size});
+    saveData();
+    alert(currentLang === 'kz' ? 'Себетке қосылды!' : currentLang === 'ru' ? 'Добавлено в корзину!' : 'Added to cart!');
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    saveData();
+    renderCart();
+}
+
+function processOrder() {
+    const addr = document.getElementById('order-address')?.value;
+    const phone = document.getElementById('order-phone')?.value;
+    if (!addr || !phone) {
+        alert(currentLang === 'kz' ? 'Мекен-жай мен телефонды толтырыңыз!' : currentLang === 'ru' ? 'Заполните адрес и телефон!' : 'Fill in address and phone!');
+        return;
+    }
+    alert((currentLang === 'kz' ? 'Тапсырыс қабылданды!\nЖеткізу мекен-жайы: ' : currentLang === 'ru' ? 'Заказ принят!\nАдрес доставки: ' : 'Order accepted!\nDelivery address: ') + addr + '\n' + (currentLang === 'kz' ? 'Телефон: ' : currentLang === 'ru' ? 'Телефон: ' : 'Phone: ') + phone + '\n' + (currentLang === 'kz' ? 'Құны: ' : currentLang === 'ru' ? 'Сумма: ' : 'Total: ') + document.getElementById('cart-total-price').innerText);
+    cart = [];
+    saveData();
+    renderCart();
+    showPage('home-page');
+}
+
+function togglePaymentFields() {
+    const method = document.getElementById('payment-method')?.value;
+    const kaspiArea = document.getElementById('kaspi-area');
+    const cardArea = document.getElementById('card-area');
+    if (kaspiArea) kaspiArea.style.display = method === 'kaspi' ? 'block' : 'none';
+    if (cardArea) cardArea.style.display = method === 'card' ? 'block' : 'none';
+}
+
+let selectedSize = '';
+
+function openProduct(id) {
+    const product = products.find(p => p.id === id);
+    if (!product) return;
+    
+    const productReviews = reviews.filter(r => r.productId === id);
+    const inner = document.getElementById('modal-content-inner');
+    const isFav = favorites.includes(id);
+    const t = translations[currentLang];
+    
+    inner.innerHTML = `
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+            <div>
+                <img src="${product.img}" style="width:100%; border-radius:12px; cursor:pointer;" onclick="openFullView(this.src)">
+            </div>
+            <div>
+                <h2>${product.name}</h2>
+                <p style="font-size:24px; color:#8b5e3c;">${product.price.toLocaleString()} ₸</p>
+                <p>${product.desc}</p>
+                <div style="margin:15px 0;">
+                    <b>${t.sizeLabel}:</b>
+                    <div style="display:flex; gap:8px; margin-top:8px;">
+                        ${['S','M','L','XL'].map(sz => `
+                            <button class="size-btn" onclick="selectSize('${sz}')" style="width:45px; height:45px; border:1px solid #ddd; border-radius:8px; cursor:pointer;">${sz}</button>
+                        `).join('')}
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <button onclick="addToCartFromModal(${product.id})" style="flex:2; background:#8b735b; color:white; border:none; padding:12px; border-radius:8px; cursor:pointer;">${t.addToCart}</button>
+                    <button onclick="toggleFavorite(${product.id}); openProduct(${product.id})" style="flex:1; border:1px solid #ddd; border-radius:8px; cursor:pointer;">
+                        <i class="fas fa-heart" style="color:${isFav ? '#e74c3c' : '#ccc'}"></i>
+                    </button>
+                </div>
+                <div class="reviews-section" style="margin-top:20px;">
+                    <h4>${t.reviews} (${productReviews.length})</h4>
+                    <div id="reviews-list">
+                        ${productReviews.map(r => `
+                            <div class="review-item">
+                                <strong>${r.name}</strong>
+                                <div class="star-rating">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+                                <p>${r.text}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div style="margin-top:15px;">
+                        <div id="star-select" style="margin-bottom:10px;">
+                            ${[1,2,3,4,5].map(s => `<i class="fas fa-star" data-star="${s}" onclick="setRating(${s})" style="color:#ccc; font-size:20px; cursor:pointer; margin-right:5px;"></i>`).join('')}
+                        </div>
+                        <textarea id="review-text" placeholder="${t.reviewPlaceholder}" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd;"></textarea>
+                        <button onclick="addReview(${product.id})" style="margin-top:10px; background:#333; color:white; border:none; padding:10px; border-radius:8px; cursor:pointer;">${t.submitReview}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    document.getElementById('product-modal').style.display = 'flex';
+    selectedSize = '';
+}
+
+function selectSize(size) {
+    selectedSize = size;
+    document.querySelectorAll('.size-btn').forEach(btn => {
+        btn.style.borderColor = '#ddd';
+        btn.style.background = 'white';
+        if (btn.innerText === size) {
+            btn.style.borderColor = '#8b735b';
+            btn.style.background = '#fcf8f2';
+        }
+    });
+}
+
+function addToCartFromModal(id) {
+    if (!selectedSize) {
+        alert(currentLang === 'kz' ? 'Өлшемді таңдаңыз!' : currentLang === 'ru' ? 'Выберите размер!' : 'Select size!');
+        return;
+    }
+    const product = products.find(p => p.id === id);
+    cart.push({...product, size: selectedSize});
+    saveData();
+    alert(currentLang === 'kz' ? 'Себетке қосылды!' : currentLang === 'ru' ? 'Добавлено в корзину!' : 'Added to cart!');
+    closeModal();
+}
+
+function closeModal() {
+    document.getElementById('product-modal').style.display = 'none';
+}
+
+function openFullView(src) {
+    const viewer = document.createElement('div');
+    viewer.style.cssText = 'position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:10001; display:flex; align-items:center; justify-content:center; cursor:zoom-out;';
+    const img = document.createElement('img');
+    img.src = src;
+    img.style.cssText = 'max-width:90%; max-height:90%; border-radius:10px;';
+    viewer.onclick = () => { viewer.remove(); document.body.style.overflow = 'auto'; };
+    document.body.style.overflow = 'hidden';
+    viewer.appendChild(img);
+    document.body.appendChild(viewer);
+}
+
+let currentRating = 0;
+
+function setRating(rating) {
+    currentRating = rating;
+    const stars = document.querySelectorAll('#star-select i');
+    stars.forEach((star, i) => {
+        star.style.color = i < rating ? '#ffc107' : '#ccc';
+    });
+}
+
+function addReview(productId) {
+    const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+    if (!isLoggedIn) {
+        alert(currentLang === 'kz' ? 'Пікір қалдыру үшін кіріңіз!' : currentLang === 'ru' ? 'Войдите, чтобы оставить отзыв!' : 'Please login to leave a review!');
+        showPage('auth-page');
+        closeModal();
+        return;
+    }
+    if (currentRating === 0) {
+        alert(currentLang === 'kz' ? 'Жұлдызшаларды басып баға беріңіз!' : currentLang === 'ru' ? 'Выберите оценку!' : 'Please select a rating!');
+        return;
+    }
+    const text = document.getElementById('review-text')?.value;
+    if (!text) {
+        alert(currentLang === 'kz' ? 'Пікір жазыңыз!' : currentLang === 'ru' ? 'Напишите отзыв!' : 'Please write your review!');
+        return;
+    }
+    const userName = localStorage.getItem('userName') || (currentLang === 'kz' ? 'Қонақ' : currentLang === 'ru' ? 'Гость' : 'Guest');
+    reviews.push({
+        productId: productId,
+        name: userName,
+        rating: currentRating,
+        text: text,
+        date: new Date().toLocaleDateString()
+    });
+    saveData();
+    alert(currentLang === 'kz' ? 'Пікір қосылды!' : currentLang === 'ru' ? 'Отзыв добавлен!' : 'Review added!');
+    currentRating = 0;
+    openProduct(productId);
+}
+
+function handleRegister() {
+    const name = document.getElementById('reg-name')?.value;
+    const email = document.getElementById('reg-email')?.value;
+    const pass = document.getElementById('reg-pass')?.value;
+    if (!name || !email || !pass) {
+        alert(currentLang === 'kz' ? 'Барлық өрістерді толтырыңыз!' : currentLang === 'ru' ? 'Заполните все поля!' : 'Please fill all fields!');
+        return;
+    }
+    localStorage.setItem('user', JSON.stringify({ name, email, pass }));
+    alert(currentLang === 'kz' ? 'Тіркелу сәтті! Енді кіріңіз.' : currentLang === 'ru' ? 'Регистрация успешна! Теперь войдите.' : 'Registration successful! Please login.');
+    toggleAuth(false);
+}
+
+function handleLogin() {
+    const email = document.getElementById('login-email')?.value;
+    const pass = document.getElementById('login-pass')?.value;
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (user && user.email === email && user.pass === pass) {
+        localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('userName', user.name);
+        alert((currentLang === 'kz' ? 'Қош келдіңіз, ' : currentLang === 'ru' ? 'Добро пожаловать, ' : 'Welcome, ') + user.name + '!');
+        showPage('home-page');
+        document.getElementById('auth-status').innerHTML = `<span>${user.name}</span> <button onclick="logout()" style="background:none; border:none; cursor:pointer;"><i class="fas fa-sign-out-alt"></i></button>`;
+    } else {
+        alert(currentLang === 'kz' ? 'Email немесе құпия сөз қате!' : currentLang === 'ru' ? 'Неверный email или пароль!' : 'Wrong email or password!');
+    }
+}
+
+function logout() {
+    localStorage.removeItem('isLoggedIn');
+    localStorage.removeItem('userName');
+    document.getElementById('auth-status').innerHTML = `<button onclick="showPage('auth-page')" style="background:none; border:none; cursor:pointer;"><i class="fas fa-user"></i> <span id="auth-text">${translations[currentLang].navAuth}</span></button>`;
+    showPage('home-page');
+}
+
+function toggleAuth(isReg) {
+    document.getElementById('login-box').style.display = isReg ? 'none' : 'block';
+    document.getElementById('reg-box').style.display = isReg ? 'block' : 'none';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    setLang('kz');
+    renderProducts('catalog-grid', products);
+    renderProducts('featured-products', products.slice(0, 4));
+    renderFavorites();
+    renderCart();
+    updateCounters();
+    
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    const userName = localStorage.getItem('userName');
+    if (isLoggedIn === 'true' && userName) {
+        document.getElementById('auth-status').innerHTML = `<span>${userName}</span> <button onclick="logout()" style="background:none; border:none; cursor:pointer;"><i class="fas fa-sign-out-alt"></i></button>`;
+    }
+});
+</script>
+</body>
+</html>
